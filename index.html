@@ -511,7 +511,7 @@ function toast(t,ms){var e=document.getElementById('toast');e.textContent=t;e.cl
   function setOn(on){m.classList.toggle('on',on);lab.textContent=T(on?'stop':'play');lab.setAttribute('data-i',on?'stop':'play')}
   window.onYouTubeIframeAPIReady=function(){var d=document.createElement('div');d.id='ytp';box.appendChild(d);
     player=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:YT_ID,width:'224',height:'126',
-      playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1,start:49,end:69},
+      playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1,start:49,end:65},
       events:{onReady:function(){ready=true;if(want)start()},
         onStateChange:function(e){if(e.data===1){playing=true;setOn(true);m.classList.remove('show-player')}else if(e.data===0){if(want){try{player.loadVideoById({videoId:YT_ID,startSeconds:YT_START,endSeconds:YT_END})}catch(x){}}else{playing=false;setOn(false)}}else if(e.data===2){playing=false;setOn(false)}},
         onError:function(){broken=true;m.classList.remove('show-player');setOn(false)}}})};
